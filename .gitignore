@@ -1,0 +1,20 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# IDE / 工具
+.idea/
+.codebox/
+*.iml
+
+# 临时文件与日志
+temp/
+*.log
+*.lnk
+
+# 含密钥的本地配置（不纳入版本管理）
+configs/setting.py
+knowledgebase_server/kb_routes.py
+
+# 环境变量
+.env
