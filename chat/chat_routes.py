@@ -116,7 +116,7 @@ async def agent_chat(
         # 开启异步任务执行agent    1.把Agent放到后台异步任务
         task = asyncio.create_task(
             agent_executor.ainvoke(
-                inputs={"input": query, "history": histories, "knowledgebases": kbs, "documents": documents})
+                input={"input": query, "history": histories, "knowledgebases": kbs, "documents": documents})
         )
 
         # 流式输出  2.同时循环读取回调里面的token，往外推流
