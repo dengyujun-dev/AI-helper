@@ -1,0 +1,16 @@
+{"id": 1, "q": "聊天页面左侧可以设置哪些参数？", "expected_doc": "01-使用说明.md"}
+{"id": 2, "q": "聊天时支持上传哪些格式的文件？", "expected_doc": "01-使用说明.md"}
+{"id": 3, "q": "刷新页面后 session_id 会怎么变化？", "expected_doc": "01-使用说明.md"}
+{"id": 4, "q": "创建知识库后索引保存在哪个目录？", "expected_doc": "02-知识库说明.md"}
+{"id": 5, "q": "知识库默认的切块大小和重叠长度是多少？", "expected_doc": "02-知识库说明.md"}
+{"id": 6, "q": "混合检索里 BM25 和向量检索的权重是多少？", "expected_doc": "02-知识库说明.md"}
+{"id": 7, "q": "关键词检索使用什么中文分词工具？", "expected_doc": "02-知识库说明.md"}
+{"id": 8, "q": "删除文档后还能直接检索到吗？", "expected_doc": "02-知识库说明.md"}
+{"id": 9, "q": "系统一共注册了哪五个工具？", "expected_doc": "03-工具与MCP说明.md"}
+{"id": 10, "q": "MCP server 支持哪三种方法？", "expected_doc": "03-工具与MCP说明.md"}
+{"id": 11, "q": "MCP 客户端通过什么方式启动服务端进程？", "expected_doc": "03-工具与MCP说明.md"}
+{"id": 12, "q": "代码解释器生成的图片保存在哪里？", "expected_doc": "03-工具与MCP说明.md"}
+{"id": 13, "q": "出现未配置 SILICONFLOW_API_KEY 提示怎么办？", "expected_doc": "04-常见问题.md"}
+{"id": 14, "q": "上传文件超过大小限制会返回什么状态码？", "expected_doc": "04-常见问题.md"}
+{"id": 15, "q": "PDF 解析依赖哪个库？", "expected_doc": "04-常见问题.md"}
+{"id": 16, "q": "前端历史消息解析失败时会怎样处理？", "expected_doc": "04-常见问题.md"}

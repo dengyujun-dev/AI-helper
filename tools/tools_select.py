@@ -1,16 +1,15 @@
 from langchain_core.tools import Tool, StructuredTool
 from tools.code_interpreter import code_interpreter
-from tools.weather_check import weather_check
+from tools.mcp_client import call_mcp_tool
 from tools.web_search import web_search
 from tools.knowledge_search import knowledgebas_search
-from tools.get_time import get_time
 
 # 将API工具封装成Langchain的Tool对象
 tools = [
     Tool(
         name="weather check",
-        func=weather_check.run,
-        description="获取当前地点或指定城市的实时天气信息，包括温度、天气状况等。"
+        func=lambda city: call_mcp_tool("weather", {"city": city}),
+        description="通过 MCP 工具获取当前地点或指定城市的实时天气信息，包括温度、天气状况等。输入为城市名。"
     ),
 
     Tool(
@@ -27,8 +26,8 @@ tools = [
 
     Tool(
         name="get time",
-        func=get_time.run,
-        description="获取当前时间。输入应始终为空字符串"
+        func=lambda _text="": call_mcp_tool("get_time", {}),
+        description="通过 MCP 工具获取当前时间。输入应始终为空字符串"
     ),
 
     Tool(

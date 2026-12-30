@@ -1,7 +1,10 @@
 import json
 import os
 
-import pymupdf as fitz
+try:
+    import pymupdf as fitz
+except ImportError:  # 未安装 PyMuPDF 时只有 PDF 解析不可用
+    fitz = None
 from docx import Document
 
 
@@ -16,6 +19,8 @@ def get_file_content(file_path):
         with open(file_path, "r", encoding="utf-8") as f:
             file_content = json.dumps(json.load(f), indent=4, ensure_ascii=False)
     elif file_extension == '.pdf':
+        if fitz is None:
+            return "未安装 PyMuPDF，无法解析 PDF。请执行 pip install pymupdf"
         file_content = ""
         with fitz.open(file_path) as pdf_document:
             for page_num in range(pdf_document.page_count):

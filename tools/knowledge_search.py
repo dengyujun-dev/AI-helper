@@ -9,7 +9,10 @@ class KnowledgeBaseSearch:
     inputs: str = Field(description="包含知识库名称和需要查询问题的字符串")
 
     def run(self, inputs):
-        kb_name, query = inputs.split(",")
+        if "," not in (inputs or ""):
+            return "错误：输入格式应为 '知识库名,问题'"
+        kb_name, query = inputs.split(",", 1)
+        kb_name, query = kb_name.strip(), query.strip()
         url = "http://127.0.0.1:6605/knowledgebase/search_kb"
 
         # 请求体数据

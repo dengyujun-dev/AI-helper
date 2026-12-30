@@ -1,0 +1,39 @@
+# 私人 AI 助理运行依赖（Python 3.11）
+# 安装：pip install -r requirements.txt
+
+fastapi==0.112.2
+uvicorn==0.20.0
+python-multipart==0.0.20
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# LangChain / Agent
+langchain==0.3.7
+langchain-community==0.3.5
+langchain-core==0.3.76
+langchain-openai==0.2.5
+langchain-text-splitters==0.3.2
+openai==1.53.0
+
+# 知识库与检索
+faiss-cpu==1.9.0
+sentence-transformers==3.3.0
+jieba==0.42.1
+rank_bm25==0.2.2
+unstructured==0.17.2
+pymupdf
+python-docx==1.1.2
+Markdown==3.7
+pandas==2.2.3
+SQLAlchemy==2.0.35
+
+# 前端与外部工具
+gradio==4.44.1
+requests==2.32.3
+codeboxapi==0.2.5
+modelscope==1.9.5
+
+# 说明：
+# - Agent 的 weather / get_time 工具通过项目内置 MCP server（stdlib JSON-RPC over stdio）提供，不需要额外 MCP SDK。
+# - 如需本地 Embedding，可取消注释并安装：
+# sentence-transformers 已包含；把 configs/setting.py 中的 Embedding 实现切到 HuggingFaceEmbeddings。
